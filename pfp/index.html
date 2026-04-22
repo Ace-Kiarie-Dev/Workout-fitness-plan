@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Peter Kamande's 12-Week Fat Loss Training & Diet Plan — 5'10\" | 102kg | Nairobi">
+  <meta name="theme-color" content="#0d0f0e">
+  <title>Peter's Fit Plan — 12-Week Fat Loss</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+  <!-- ======================================
+       PROFILE BAR
+  ======================================= -->
+  <div class="profile-bar">
+    <div class="profile-switcher" id="profileSwitcher">
+      <button class="profile-btn active" data-profile="peter" id="btnPeter">
+        <span class="profile-btn__avatar">💪</span>
+        <span class="profile-btn__name">Peter</span>
+      </button>
+      <button class="profile-btn" data-profile="wangui" id="btnWangui">
+        <span class="profile-btn__avatar">🌸</span>
+        <span class="profile-btn__name">Wangui</span>
+      </button>
+    </div>
+    <div class="gymtime-toggle">
+      <span class="gymtime-label">Gym Time</span>
+      <div class="toggle-group" id="gymTimeToggle">
+        <button class="toggle-btn active" data-time="morning" id="btnMorning">🌅 Early AM</button>
+        <button class="toggle-btn" data-time="afternoon" id="btnAfternoon">🌆 3–4 PM</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================
+       HERO
+  ======================================= -->
+  <header class="hero" id="heroBlock">
+    <div class="hero__badge" id="heroBadge">🥊 12-Week Fat Loss Program</div>
+    <h1 class="hero__title" id="heroTitle">PETER'S <span>FIT</span> PLAN</h1>
+    <p class="hero__sub" id="heroSub">5'10" · 102KG · 3 DAYS/WEEK · NAIROBI 🇰🇪</p>
+    <div class="hero__stats" id="heroStats">
+      <div class="stat">
+        <span class="stat__val" id="statStart">102kg</span>
+        <span class="stat__label">Start Weight</span>
+      </div>
+      <div class="stat">
+        <span class="stat__val" id="statTarget">~88kg</span>
+        <span class="stat__label">12wk Target</span>
+      </div>
+      <div class="stat">
+        <span class="stat__val">2,300</span>
+        <span class="stat__label">Daily Kcal</span>
+      </div>
+      <div class="stat">
+        <span class="stat__val">155g</span>
+        <span class="stat__label">Daily Protein</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================
+       WANGUI SETUP OVERLAY (shown when Wangui profile has no data)
+  ======================================= -->
+  <div class="setup-overlay" id="setupOverlay" style="display:none">
+    <div class="setup-card">
+      <div style="font-size:2rem;margin-bottom:12px">🌸</div>
+      <h2 class="setup-card__title">Wangui's Plan</h2>
+      <p class="setup-card__sub">Set up Wangui's profile to get started</p>
+      <div class="setup-fields">
+        <div class="measure-field">
+          <label for="wanguiWeight">Current Weight (kg)</label>
+          <input type="number" id="wanguiWeight" placeholder="e.g. 65" min="30" max="200">
+        </div>
+        <div class="measure-field">
+          <label for="wanguiHeight">Height (cm)</label>
+          <input type="number" id="wanguiHeight" placeholder="e.g. 163" min="100" max="220">
+        </div>
+        <div class="measure-field">
+          <label for="wanguiGoal">Goal</label>
+          <select id="wanguiGoal" style="width:100%;background:var(--color-card-2);border:1px solid var(--color-border);color:var(--color-text);padding:8px 10px;border-radius:var(--radius-md);font-family:var(--font-body);font-size:14px;">
+            <option value="fat_loss">Lose Fat</option>
+            <option value="tone">Tone & Firm</option>
+            <option value="fitness">General Fitness</option>
+          </select>
+        </div>
+        <div class="measure-field">
+          <label for="wanguiDays">Gym Days / Week</label>
+          <select id="wanguiDays" style="width:100%;background:var(--color-card-2);border:1px solid var(--color-border);color:var(--color-text);padding:8px 10px;border-radius:var(--radius-md);font-family:var(--font-body);font-size:14px;">
+            <option value="3">3 days</option>
+            <option value="4">4 days</option>
+            <option value="5">5 days</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn-save" id="btnSaveWangui" style="margin-top:16px">Save & Start Plan →</button>
+    </div>
+  </div>
+
+  <!-- ======================================
+       TABS
+  ======================================= -->
+  <nav class="tabs" role="tablist" aria-label="Plan sections">
+    <button class="tab active" role="tab" data-tab="workouts">💪 Workouts</button>
+    <button class="tab"        role="tab" data-tab="diet">🥗 Diet Plan</button>
+    <button class="tab"        role="tab" data-tab="foods">🛒 Foods</button>
+    <button class="tab"        role="tab" data-tab="planner">🗓️ Meal Plan</button>
+    <button class="tab"        role="tab" data-tab="shopping">🛍️ Shopping</button>
+    <button class="tab"        role="tab" data-tab="tracker">✅ Tracker</button>
+    <button class="tab"        role="tab" data-tab="rules">📋 Rules</button>
+  </nav>
+
+  <!-- ======================================
+       CONTENT
+  ======================================= -->
+  <main class="content">
+
+    <!-- ====== WORKOUTS ====== -->
+    <section id="workouts" class="section active" role="tabpanel">
+      <h2 class="section__title">💪 <span>WORKOUT</span> PLAN</h2>
+
+      <!-- PDF EXPORT BAR -->
+      <div class="pdf-bar">
+        <div class="pdf-bar__label">📄 Print Gym Sheet</div>
+        <div class="pdf-bar__btns">
+          <button class="pdf-btn pdf-btn--green" id="btnPdfDay1">Day 1</button>
+          <button class="pdf-btn pdf-btn--gold"  id="btnPdfDay2">Day 2</button>
+          <button class="pdf-btn pdf-btn--blue"  id="btnPdfDay3">Day 3</button>
+          <button class="pdf-btn pdf-btn--all"   id="btnPdfAll">All 3 Days</button>
+        </div>
+      </div>
+
+      <!-- EQUIPMENT STRIP -->
+      <div class="equip-strip">
+        <div class="equip-strip__title">Available Equipment</div>
+        <div class="equip-strip__tags">
+          <span class="equip-tag equip-tag--green">Dumbbells (various)</span>
+          <span class="equip-tag equip-tag--gold">Barbell + Weight Plates</span>
+          <span class="equip-tag equip-tag--blue">Smith Machine</span>
+          <span class="equip-tag equip-tag--blue">Squat Rack</span>
+          <span class="equip-tag equip-tag--muted">Flat Bench</span>
+          <span class="equip-tag equip-tag--muted">Incline Bench</span>
+        </div>
+      </div>
+
+      <!-- DAY 1 -->
+      <div class="card">
+        <div class="card__header">
+          <div class="card__icon icon--green">🏋️</div>
+          <div>
+            <h3 class="card__title">Day 1 — Upper Push</h3>
+            <p class="card__subtitle">Monday · Barbell + Smith Machine + Dumbbells</p>
+          </div>
+        </div>
+        <div class="warmup warmup--green">🔥 Warm-up: Shadow box 3 × 1 min rounds · 30 sec rest between rounds</div>
+        <div class="ex-section-label">🔩 Barbell Compound Lifts — Load heavy, these are your foundation</div>
+        <div class="ex-list" id="exlist-d1-barbell"></div>
+        <div class="ex-section-label">🥣 Isolation Finishers — Dumbbells + Smith Machine</div>
+        <div class="ex-list" id="exlist-d1-iso"></div>
+        <div class="boxing-block">
+          <div class="boxing-block__title">🥊 Boxing Finisher — 10 min</div>
+          <div class="boxing-item"><span class="round-num">R1</span> Jab-cross combos · Stay light on feet · 2 min</div>
+          <div class="boxing-item"><span class="round-num">R2</span> Jab-cross-hook · Work your angles · 2 min</div>
+          <div class="boxing-item"><span class="round-num">R3</span> Freestyle shadow boxing · Move! · 2 min</div>
+          <div class="boxing-item"><span class="round-num">REST</span> 1 min active rest between rounds</div>
+        </div>
+      </div>
+
+      <!-- DAY 2 -->
+      <div class="card">
+        <div class="card__header">
+          <div class="card__icon icon--gold">🦵</div>
+          <div>
+            <h3 class="card__title">Day 2 — Lower Body + Core</h3>
+            <p class="card__subtitle">Wednesday · Barbell + Squat Rack + Smith Machine + DBs</p>
+          </div>
+        </div>
+        <div class="warmup warmup--gold">🔥 Warm-up: BW squats × 15 + leg swings × 10 each side + hip circles</div>
+        <div class="ex-section-label">🔩 Barbell Compound Lifts — These burn the most calories per rep</div>
+        <div class="ex-list" id="exlist-d2-barbell"></div>
+        <div class="ex-section-label">🥣 Accessory + Core — Dumbbells + Bodyweight</div>
+        <div class="ex-list" id="exlist-d2-acc"></div>
+        <div class="boxing-block">
+          <div class="boxing-block__title">🥊 Conditioning Finisher — 8 min</div>
+          <div class="boxing-item"><span class="round-num">4×</span> 1 min of Squat + Jab-Jab-Cross combo · 30 sec rest</div>
+          <div class="boxing-item"><span class="round-num">💡</span> Stand from the squat and throw punches — legs + lungs = max burn</div>
+        </div>
+      </div>
+
+      <!-- DAY 3 -->
+      <div class="card">
+        <div class="card__header">
+          <div class="card__icon icon--blue">🔙</div>
+          <div>
+            <h3 class="card__title">Day 3 — Upper Pull + Boxing</h3>
+            <p class="card__subtitle">Friday · Barbell + Smith Machine + Dumbbells</p>
+          </div>
+        </div>
+        <div class="warmup warmup--blue">🔥 Warm-up: Shadow boxing 3 × 1 min rounds + arm circles × 20</div>
+        <div class="ex-section-label">🔩 Barbell Compound Lifts — Back thickness and raw pulling strength</div>
+        <div class="ex-list" id="exlist-d3-barbell"></div>
+        <div class="ex-section-label">🥣 Isolation Accessory — Smith Machine + Dumbbells</div>
+        <div class="ex-list" id="exlist-d3-iso"></div>
+        <div class="boxing-block">
+          <div class="boxing-block__title">🥊 Full Boxing Conditioning — 15 min</div>
+          <div class="boxing-item"><span class="round-num">R1</span> Fast jab-cross · Stay crisp · 3 min</div>
+          <div class="boxing-item"><span class="round-num">R2</span> Jab-cross-hook-body shot combos · 3 min</div>
+          <div class="boxing-item"><span class="round-num">R3</span> Defense drill · Slip-roll-counter · 3 min</div>
+          <div class="boxing-item"><span class="round-num">🏁</span> Finish: 50 bodyweight squats — no excuses</div>
+        </div>
+      </div>
+
+      <!-- BARBELL NOTES -->
+      <div class="card card--gold">
+        <div class="card__header">
+          <div class="card__icon icon--gold">🔩</div>
+          <div>
+            <h3 class="card__title">Barbell Loading Guide</h3>
+            <p class="card__subtitle">Starting weights for 102kg beginner — adjust as needed</p>
+          </div>
+        </div>
+        <div class="tip-item"><span class="tip-item__emoji">🏋️</span><span><strong>Flat Bench Press:</strong> Start bar only (20kg) or +5–10kg plates. Form first, always.</span></div>
+        <div class="tip-item"><span class="tip-item__emoji">🔱</span><span><strong>Overhead Press:</strong> Start with bar only (20kg). Shoulders are smaller muscles — don't rush the load.</span></div>
+        <div class="tip-item"><span class="tip-item__emoji">🦵</span><span><strong>Back Squat:</strong> Bar + 2×10kg plates to start. Add 5kg per side every 2 weeks.</span></div>
+        <div class="tip-item"><span class="tip-item__emoji">📐</span><span><strong>RDL:</strong> Bar + 2×10kg. Feel the hamstring stretch — this is not a deadlift, control the descent.</span></div>
+        <div class="tip-item"><span class="tip-item__emoji">↩️</span><span><strong>Bent-Over Row:</strong> Bar + 2×10kg. Keep back flat at 45°. Pull to lower chest, not neck.</span></div>
+      </div>
+
+      <!-- OVERLOAD -->
+      <div class="card card--red">
+        <div class="card__header">
+          <div class="card__icon icon--red">📈</div>
+          <div>
+            <h3 class="card__title">Progressive Overload</h3>
+            <p class="card__subtitle">Every 2 weeks — non-negotiable</p>
+          </div>
+        </div>
+        <div class="tip-item"><span class="tip-item__emoji">⬆️</span><span>Add <strong>2.5–5kg</strong> to barbell lifts every 2 weeks</span></div>
+        <div class="tip-item"><span class="tip-item__emoji">🔁</span><span>Or add <strong>1–2 reps</strong> per set if not ready to increase weight</span></div>
+        <div class="tip-item"><span class="tip-item__emoji">😤</span><span>If it's not hard, it's not working. Stay in the <strong>uncomfortable zone</strong></span></div>
+      </div>
+    </section>
+
+    <!-- ====== DIET ====== -->
+    <section id="diet" class="section" role="tabpanel">
+      <h2 class="section__title">🥗 <span>DIET</span> PLAN</h2>
+
+      <div class="macros-row">
+        <div class="macro-pill macro--cal"><span class="macro-pill__val">2,300</span><span class="macro-pill__label">Calories</span></div>
+        <div class="macro-pill macro--pro"><span class="macro-pill__val">155g</span><span class="macro-pill__label">Protein</span></div>
+        <div class="macro-pill macro--carb"><span class="macro-pill__val">250g</span><span class="macro-pill__label">Carbs</span></div>
+        <div class="macro-pill macro--fat"><span class="macro-pill__val">65g</span><span class="macro-pill__label">Fat</span></div>
+      </div>
+
+      <!-- Breakfast -->
+      <div class="meal-card">
+        <div class="meal__time">⏰ 7:00 AM — Breakfast</div>
+        <div class="meal__name">HIGH-PROTEIN MORNING</div>
+        <div class="meal__items">
+          <span class="meal-tag tag--protein">3 boiled eggs</span>
+          <span class="meal-tag tag--veg">Sautéed spinach / kale</span>
+          <span class="meal-tag tag--carb">½ cup githeri OR 1 sweet potato</span>
+          <span class="meal-tag tag--veg">Black tea (no sugar)</span>
+        </div>
+        <div class="meal__meta">~450 kcal · 30g protein</div>
+      </div>
+
+      <!-- Snack -->
+      <div class="meal-card">
+        <div class="meal__time">⏰ 10:30 AM — Mid-Morning Snack</div>
+        <div class="meal__name">LIGHT FUEL</div>
+        <div class="meal__items">
+          <span class="meal-tag tag--protein">2 boiled eggs</span>
+          <span class="meal-tag tag--veg">Cucumber + lettuce</span>
+          <span class="meal-tag tag--veg">Water (500ml)</span>
+        </div>
+        <div class="meal__meta">~200 kcal · 14g protein</div>
+      </div>
+
+      <!-- Lunch -->
+      <div class="meal-card">
+        <div class="meal__time">⏰ 1:00 PM — Lunch (Biggest Meal)</div>
+        <div class="meal__name">POWER LUNCH</div>
+        <div class="meal__items">
+          <span class="meal-tag tag--protein">150g grilled chicken / fish / lean beef</span>
+          <span class="meal-tag tag--carb">¾ cup rice OR ugali (small) OR nduma</span>
+          <span class="meal-tag tag--veg">Kachumbari (tomato + onion + lemon)</span>
+          <span class="meal-tag tag--veg">Steamed sukuma wiki</span>
+        </div>
+        <div class="meal__meta">~650 kcal · 45g protein</div>
+      </div>
+
+      <!-- Pre-workout -->
+      <div class="meal-card meal-card--pre">
+        <div class="meal__time meal__time--gold" id="dietPreTime">⏰ <span class="dynamic-time" data-morning="5:30 AM" data-afternoon="4:00 PM">4:00 PM</span> — Pre-Workout (Gym Days)</div>
+        <div class="meal__name">PRE-GYM FUEL</div>
+        <div class="meal__items">
+          <span class="meal-tag tag--carb">1 banana OR small sweet potato</span>
+          <span class="meal-tag tag--protein">1 boiled egg</span>
+          <span class="meal-tag tag--veg">Black coffee, no sugar (optional)</span>
+        </div>
+        <div class="meal__meta" id="dietPreMeta">~200 kcal · 8g protein · Eat 45–60 min before gym</div>
+      </div>
+
+      <!-- Post-workout / Dinner -->
+      <div class="meal-card meal-card--gym">
+        <div class="meal__time" id="dietDinnerTime">⏰ <span class="dynamic-time" data-morning="8:00 AM" data-afternoon="7:30 PM">7:30 PM</span> — Post-Workout / Dinner</div>
+        <div class="meal__name">RECOVERY DINNER</div>
+        <div class="meal__items">
+          <span class="meal-tag tag--protein">150g chicken / fish / beans + beef mix</span>
+          <span class="meal-tag tag--veg">Large salad (lettuce, cucumber, tomato, lemon)</span>
+          <span class="meal-tag tag--carb">½ cup lentils / green grams / red beans</span>
+          <span class="meal-tag tag--veg">Steamed greens (managu, terere, spinach)</span>
+        </div>
+        <div class="meal__meta">~650 kcal · 42g protein · Eat within 90 min post-gym</div>
+      </div>
+
+      <!-- Rest day note -->
+      <div class="card card--blue">
+        <div class="card__header">
+          <div class="card__icon icon--blue">💤</div>
+          <div>
+            <h3 class="card__title">Rest Day Adjustment</h3>
+            <p class="card__subtitle">No workout = slightly less carbs</p>
+          </div>
+        </div>
+        <div class="tip-item"><span class="tip-item__emoji">🔽</span><span>Drop carbs by ~20%: skip rice/ugali at dinner, eat more veg instead</span></div>
+        <div class="tip-item"><span class="tip-item__emoji">💧</span><span>Keep protein the same — muscle recovery still happens on rest days</span></div>
+        <div class="tip-item"><span class="tip-item__emoji">🚫</span><span>No chapati, spaghetti, or githeri with rice on rest days — one carb source max</span></div>
+      </div>
+
+      <!-- Cut out -->
+      <div class="card card--red">
+        <div class="card__header">
+          <div class="card__icon icon--red">🚫</div>
+          <div>
+            <h3 class="card__title">Cut These Out Hard</h3>
+            <p class="card__subtitle">These alone will accelerate fat loss significantly</p>
+          </div>
+        </div>
+        <div class="tip-item"><span class="tip-item__emoji">🥤</span><span>Soda, juice, energy drinks — liquid sugar is silent and deadly for fat loss</span></div>
+        <div class="tip-item"><span class="tip-item__emoji">🍟</span><span>Deep fried anything: fries, fried chicken, oily mandazi</span></div>
+        <div class="tip-item"><span class="tip-item__emoji">🍺</span><span>Alcohol — stops fat burning for 24–48hrs after consumption</span></div>
+        <div class="tip-item"><span class="tip-item__emoji">🍞</span><span>Chapati more than once a week — it's a treat, not a staple</span></div>
+      </div>
+    </section>
+
+    <!-- ====== FOODS ====== -->
+    <section id="foods" class="section" role="tabpanel">
+      <h2 class="section__title">🛒 <span>FOOD</span> LIST</h2>
+
+      <div class="food-section">
+        <div class="food-section__title">🥩 Proteins — Eat Every Meal</div>
+        <div class="foods-grid">
+          <div class="food-item"><div class="food-dot dot--green"></div>Chicken breast</div>
+          <div class="food-item"><div class="food-dot dot--green"></div>Fish (tilapia)</div>
+          <div class="food-item"><div class="food-dot dot--green"></div>Omena (dagaa)</div>
+          <div class="food-item"><div class="food-dot dot--green"></div>Eggs</div>
+          <div class="food-item"><div class="food-dot dot--green"></div>Lean beef</div>
+          <div class="food-item"><div class="food-dot dot--green"></div>Beans</div>
+          <div class="food-item"><div class="food-dot dot--green"></div>Lentils (dengu)</div>
+          <div class="food-item"><div class="food-dot dot--green"></div>Green grams</div>
+          <div class="food-item"><div class="food-dot dot--green"></div>Black beans</div>
+          <div class="food-item"><div class="food-dot dot--green"></div>Red beans</div>
+          <div class="food-item"><div class="food-dot dot--green"></div>Peas (ndengu)</div>
+          <div class="food-item"><div class="food-dot dot--green"></div>Pork (lean)</div>
+        </div>
+      </div>
+
+      <div class="food-section">
+        <div class="food-section__title">🍠 Carbs — Time Around Workouts</div>
+        <div class="foods-grid">
+          <div class="food-item"><div class="food-dot dot--gold"></div>Sweet potatoes</div>
+          <div class="food-item"><div class="food-dot dot--gold"></div>Nduma (arrowroot)</div>
+          <div class="food-item"><div class="food-dot dot--gold"></div>Brown rice</div>
+          <div class="food-item"><div class="food-dot dot--gold"></div>Ugali (small)</div>
+          <div class="food-item"><div class="food-dot dot--gold"></div>Githeri</div>
+          <div class="food-item"><div class="food-dot dot--gold"></div>Banana (pre-gym)</div>
+          <div class="food-item"><div class="food-dot dot--gold"></div>Chapati (1×/wk)</div>
+          <div class="food-item"><div class="food-dot dot--gold"></div>Spaghetti (1×/wk)</div>
+        </div>
+      </div>
+
+      <div class="food-section">
+        <div class="food-section__title">🥬 Vegetables — Eat Freely</div>
+        <div class="foods-grid">
+          <div class="food-item"><div class="food-dot dot--blue"></div>Spinach</div>
+          <div class="food-item"><div class="food-dot dot--blue"></div>Kale (sukuma wiki)</div>
+          <div class="food-item"><div class="food-dot dot--blue"></div>Lettuce</div>
+          <div class="food-item"><div class="food-dot dot--blue"></div>Cucumber</div>
+          <div class="food-item"><div class="food-dot dot--blue"></div>Tomatoes</div>
+          <div class="food-item"><div class="food-dot dot--blue"></div>Managu</div>
+          <div class="food-item"><div class="food-dot dot--blue"></div>Terere (amaranth)</div>
+          <div class="food-item"><div class="food-dot dot--blue"></div>Kunde</div>
+          <div class="food-item"><div class="food-dot dot--blue"></div>Cabbage</div>
+          <div class="food-item"><div class="food-dot dot--blue"></div>Onions</div>
+          <div class="food-item"><div class="food-dot dot--blue"></div>Capsicum</div>
+          <div class="food-item"><div class="food-dot dot--blue"></div>Avocado (1/day)</div>
+        </div>
+      </div>
+
+      <div class="food-section">
+        <div class="food-section__title">⚠️ Limit Strictly</div>
+        <div class="foods-grid">
+          <div class="food-item"><div class="food-dot dot--red"></div>Chapati</div>
+          <div class="food-item"><div class="food-dot dot--red"></div>White rice (big)</div>
+          <div class="food-item"><div class="food-dot dot--red"></div>Spaghetti</div>
+          <div class="food-item"><div class="food-dot dot--red"></div>Mandazi (oily)</div>
+          <div class="food-item"><div class="food-dot dot--red"></div>Sodas</div>
+          <div class="food-item"><div class="food-dot dot--red"></div>Alcohol</div>
+          <div class="food-item"><div class="food-dot dot--red"></div>Fried foods</div>
+          <div class="food-item"><div class="food-dot dot--red"></div>Sugar in tea/coffee</div>
+        </div>
+      </div>
+
+      <div class="card card--green">
+        <div class="card__header">
+          <div class="card__icon icon--green">💡</div>
+          <div>
+            <h3 class="card__title">Nairobi Budget Tip</h3>
+            <p class="card__subtitle">Eat like a champion on a kiosk budget</p>
+          </div>
+        </div>
+        <div class="tip-item"><span class="tip-item__emoji">🐟</span><span><strong>Tilapia & omena</strong> — cheapest protein sources, eat them often</span></div>
+        <div class="tip-item"><span class="tip-item__emoji">🥚</span><span><strong>Eggs</strong> — your best friend. ~Ksh 20 per egg, 7g protein each. Buy a tray</span></div>
+        <div class="tip-item"><span class="tip-item__emoji">🌿</span><span><strong>Managu, terere, kunde</strong> — grown locally, dirt cheap, incredibly nutritious</span></div>
+        <div class="tip-item"><span class="tip-item__emoji">🫘</span><span><strong>Green grams (ndengu)</strong> — protein + carbs in one. Perfect gym food</span></div>
+      </div>
+    </section>
+
+    <!-- ====== MEAL PLANNER ====== -->
+    <section id="planner" class="section" role="tabpanel">
+      <h2 class="section__title">🗓️ <span>WEEKLY</span> MEAL PLAN</h2>
+      <p style="font-size:var(--text-sm);color:var(--color-muted);margin-bottom:var(--space-4);line-height:1.6;">
+        Your full week, meal by meal. Tap the <strong style="color:var(--color-green)">⇄</strong> button on any meal to swap it for another option. Changes are saved automatically.
+      </p>
+
+      <div class="planner-controls">
+        <button class="btn-reset" id="btnResetPlan">↺ Reset to Default</button>
+      </div>
+
+      <div id="plannerGrid"></div>
+    </section>
+
+    <!-- ====== SHOPPING LIST ====== -->
+    <section id="shopping" class="section" role="tabpanel">
+      <h2 class="section__title">🛍️ <span>SHOPPING</span> LIST</h2>
+      <p style="font-size:var(--text-sm);color:var(--color-muted);margin-bottom:var(--space-4);line-height:1.6;">
+        Auto-generated from your weekly meal plan. Tick items as you pick them up. Refresh any time after changing your meal plan.
+      </p>
+
+      <div class="shop-header">
+        <div style="font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-muted);letter-spacing:0.1em;text-transform:uppercase;">Week's Groceries</div>
+        <button class="btn-shop-refresh" id="btnShopRefresh">↺ Refresh List</button>
+      </div>
+
+      <div class="card">
+        <div id="shoppingList"></div>
+      </div>
+    </section>
+
+    <!-- ====== TRACKER ====== -->
+    <section id="tracker" class="section" role="tabpanel">
+      <h2 class="section__title">✅ <span>WEEK</span> TRACKER</h2>
+
+      <!-- Week nav + progress -->
+      <div class="week-header">
+        <div class="week-label" id="weekLabel">WEEK 1</div>
+        <div class="week-nav">
+          <button class="week-btn" id="btnPrevWeek" aria-label="Previous week">←</button>
+          <button class="week-btn" id="btnNextWeek" aria-label="Next week">→</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="progress-wrap">
+          <div class="progress-label"><span>Gym Sessions</span><span id="gymCount">0 / 3</span></div>
+          <div class="progress-bar"><div class="progress-fill" id="gymBar" style="width:0%"></div></div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-label"><span>Days Checked In</span><span id="totalCount">0 / 7</span></div>
+          <div class="progress-bar"><div class="progress-fill progress-fill--blue" id="totalBar" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <!-- Day grid + workout log -->
+      <div class="tracker-grid" id="trackerGrid"></div>
+
+      <!-- Workout Log Modal -->
+      <div class="log-modal" id="logModal" style="display:none">
+        <div class="log-modal__backdrop" id="logModalBackdrop"></div>
+        <div class="log-modal__box">
+          <div class="log-modal__header">
+            <div>
+              <div class="log-modal__title" id="logModalTitle">Day 1 — Upper Push</div>
+              <div class="log-modal__sub" id="logModalSub">Week 1 · Monday</div>
+            </div>
+            <button class="log-modal__close" id="logModalClose">✕</button>
+          </div>
+          <div class="log-modal__body" id="logModalBody"></div>
+          <div class="log-modal__footer">
+            <button class="btn-save" id="btnSaveLog">💾 Save Session</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Body Measurements -->
+      <div class="card" style="margin-top:var(--space-4)">
+        <div class="card__header">
+          <div class="card__icon icon--gold">📏</div>
+          <div>
+            <h3 class="card__title">Body Measurements</h3>
+            <p class="card__subtitle" id="measureSubtitle">Peter · Check every 2 weeks</p>
+          </div>
+        </div>
+        <div class="measure-grid">
+          <div class="measure-field">
+            <label for="inputWeight">WEIGHT (kg)</label>
+            <input type="number" id="inputWeight" placeholder="102" step="0.1" min="40" max="200">
+          </div>
+          <div class="measure-field">
+            <label for="inputWaist">WAIST (cm)</label>
+            <input type="number" id="inputWaist" placeholder="—" step="0.5" min="50" max="200">
+          </div>
+        </div>
+        <button class="btn-save" id="btnSaveMeasurement">Save Measurement</button>
+        <div class="measure-history" id="measurementHistory"></div>
+      </div>
+
+      <!-- Strength Progress Summary -->
+      <div class="card" style="margin-top:var(--space-4)">
+        <div class="card__header">
+          <div class="card__icon icon--green">📊</div>
+          <div>
+            <h3 class="card__title">Strength Progress</h3>
+            <p class="card__subtitle">Best lifts logged so far</p>
+          </div>
+        </div>
+        <div id="strengthSummary">
+          <p style="font-size:var(--text-sm);color:var(--color-muted);padding:var(--space-2) 0;">No sessions logged yet. Complete a workout to see your progress here.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== RULES ====== -->
+    <section id="rules" class="section" role="tabpanel">
+      <h2 class="section__title">📋 THE <span>RULES</span></h2>
+
+      <div class="card">
+        <div class="card__header">
+          <div class="card__icon icon--green">⚡</div>
+          <div>
+            <h3 class="card__title">Non-Negotiable Rules</h3>
+            <p class="card__subtitle">Follow these and results are guaranteed</p>
+          </div>
+        </div>
+        <div class="rule-item"><div class="rule-item__num">01</div><div><strong>Protein at every meal.</strong> No exceptions. 150g+ daily — this is what preserves muscle while you burn fat.</div></div>
+        <div class="rule-item"><div class="rule-item__num">02</div><div><strong>Drink 3+ litres of water daily.</strong> Most hunger is actually dehydration. Water also directly fuels fat metabolism.</div></div>
+        <div class="rule-item"><div class="rule-item__num">03</div><div><strong>Zero liquid calories.</strong> Soda, juice, sweetened chai — all cut. Black tea, black coffee, water only.</div></div>
+        <div class="rule-item"><div class="rule-item__num">04</div><div><strong>Eat biggest meal post-workout.</strong> Muscles are most receptive in the 90-minute window after training.</div></div>
+        <div class="rule-item"><div class="rule-item__num">05</div><div><strong>Progressive overload every 2 weeks.</strong> Not increasing weight or reps = plateauing. Push the number up.</div></div>
+        <div class="rule-item"><div class="rule-item__num">06</div><div><strong>Sleep 7–8 hours.</strong> GH, testosterone, and leptin (fat-burning hormones) release during sleep. Bad sleep = slow fat loss.</div></div>
+        <div class="rule-item"><div class="rule-item__num">07</div><div><strong>Walk on rest days.</strong> 20–30 min walks keep metabolism elevated without taxing recovery.</div></div>
+        <div class="rule-item"><div class="rule-item__num">08</div><div><strong>Never skip the boxing finisher.</strong> Lifts build muscle — boxing burns the fat. Both are required.</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card__header">
+          <div class="card__icon icon--gold">📅</div>
+          <div>
+            <h3 class="card__title">12-Week Timeline</h3>
+            <p class="card__subtitle">What to expect, honestly</p>
+          </div>
+        </div>
+        <div class="rule-item"><div class="rule-item__num rule-item__num--red">W1–2</div><div>Soreness everywhere, energy dip, cravings. Normal. Body is adapting. <strong>Don't quit here.</strong></div></div>
+        <div class="rule-item"><div class="rule-item__num rule-item__num--gold">W3–4</div><div>Noticeable strength gains. 1–2kg loss. Energy starts to stabilize. <strong>Boxing instincts coming back.</strong></div></div>
+        <div class="rule-item"><div class="rule-item__num rule-item__num--blue">W5–8</div><div>Real visible changes. Clothes fitting differently. People will start noticing. <strong>Keep going.</strong></div></div>
+        <div class="rule-item"><div class="rule-item__num rule-item__num--gn">W9–12</div><div>6–12kg loss realistic if diet is clean. Lean muscle showing. <strong>You've built a new habit.</strong></div></div>
+      </div>
+
+      <div class="card card--green">
+        <div class="motive-card">
+          <div class="motive-card__icon">🙏</div>
+          <div class="motive-card__title">TRUST THE PROCESS</div>
+          <p class="motive-card__text">Kesho ni siku ya kwanza. Show up, do the work, eat clean, rest well. God gave you the discipline — use it.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    Built for <strong>PETER KAMANDE</strong> · Nesture-X · Nairobi, KE 🇰🇪<br>
+    Start: April 23, 2026 · Target: July 2026 · <strong>12 WEEKS</strong>
+  </footer>
+
+  <!-- JS — ES Modules -->
+  <!-- jsPDF — client-side PDF generation, no backend needed -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="js/exercises.js"></script>
+  <script src="js/pdfgen.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
